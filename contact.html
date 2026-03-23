@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- SEO & Open Graph Tags -->
+<meta name="description" content="Connect with The Neighbourhood Collective - Reimagining real estate in Indore.">
+<meta property="og:title" content="Contact - The Neighbourhood Collective">
+<meta property="og:description" content="Structured, calm, and respectful property transactions for buyers, designers, and developers.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1628170068307-2a4fe5a10ee9?q=80&w=2670&auto=format&fit=crop">
+<meta property="og:type" content="website">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - The Neighbourhood Collective</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument Serif:wght@400;500;600&family=Inter:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== CORE RESET & VARIABLES ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  color: #18251A;
+  background: #FFF5CA;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; height: auto; }
+a { text-decoration: none; color: inherit; transition: all 0.4s ease; }
+::selection { background: #9EB18B; color: #fff; }
+
+/* ========== TYPOGRAPHY SYSTEM ========== */
+h1, h2, h3, h4 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 48px; height: 80px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(45,58,46,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.nav-logo-img { height: 140px; width: auto; }
+.nav-right { display: flex; align-items: center; gap: 40px; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links li a {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 500;
+  color: rgba(255,245,202,0.8); letter-spacing: 3px; text-transform: uppercase;
+}
+.nav-links li a:hover { color: #FFF5CA; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; padding: 8px; }
+.hamburger span { width: 22px; height: 1.5px; background: #FFF5CA; }
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: #FFF5CA; z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Instrument Serif', serif; font-size: 28px; color: #233D00; }
+
+/* ========== PAGE HERO ========== */
+.contact-hero {
+  padding: 180px 60px 100px;
+  background: #2D3A2E;
+  color: #FFF5CA;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.hero-label {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 5px; color: #9EB18B; text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-title { font-size: 110px; margin: 0; letter-spacing: -2px; }
+
+/* ========== CONTACT SECTION ========== */
+.contact-grid-section {
+  padding: 120px 60px;
+  background: #FFF5CA;
+}
+.contact-grid {
+  display: block;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* LEFT SIDE: INFO */
+.contact-info-col {
+  padding-right: 40px;
+}
+.info-block { margin-bottom: 64px; }
+.info-label {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: #9EB18B; text-transform: uppercase; margin-bottom: 16px;
+}
+.info-text { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 300; color: #18251A; line-height: 1.6; }
+.info-text a { border-bottom: 1px solid rgba(24,37,26,0.15); padding-bottom: 2px; }
+.info-text a:hover { border-color: #2D3A2E; }
+
+/* RIGHT SIDE: FORM */
+.contact-form-col {
+  background: #FFFFFF;
+  padding: 80px;
+  border: 1px solid rgba(45,58,46,0.08);
+  box-shadow: 20px 20px 0px #9EB18B;
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  margin: 0 auto;
+}
+.contact-form-col:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 35px 35px 0px #233D00;
+}
+.form-instruction { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(24,37,26,0.6); margin-bottom: 48px; font-weight: 300; }
+
+.contact-form { display: flex; flex-direction: column; gap: 40px; }
+.input-group { position: relative; }
+.input-field {
+  width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(45,58,46,0.1); padding: 16px 0;
+  font-family: 'Inter', sans-serif; font-size: 17px; color: #18251A; font-weight: 300; transition: border-color 0.4s ease; border-radius: 0;
+}
+.input-field:focus { outline: none; border-bottom: 1px solid #2D3A2E; }
+.input-field::placeholder { color: transparent; }
+
+.floating-label {
+  position: absolute; top: 16px; left: 0; font-family: 'Inter', sans-serif; font-size: 17px; color: rgba(24,37,26,0.4);
+  pointer-events: none; transition: all 0.4s ease; font-weight: 300;
+}
+.input-field:focus ~ .floating-label,
+.input-field:not(:placeholder-shown) ~ .floating-label {
+  top: -12px; font-size: 9px; font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #9EB18B;
+}
+
+.submit-btn {
+  background: #2D3A2E; color: #FFF5CA; border: none; padding: 22px 48px;
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.4s ease; margin-top: 20px;
+}
+.submit-btn:hover { background: #233D00; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(35,61,0,0.15); }
+
+/* ========== FOOTER ========== */
+.footer { background: #2D3A2E; padding: 100px 60px 48px; color: #FFF5CA; }
+.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 80px; }
+.footer-brand img { height: 260px; filter: brightness(10); opacity: 0.9; }
+.footer-cols { display: flex; gap: 100px; }
+.footer-col-title { font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: 4px; color: #9EB18B; text-transform: uppercase; margin-bottom: 24px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col a { font-family: 'Montserrat', sans-serif; font-size: 11px; color: #9EB18B; letter-spacing: 2px; text-transform: uppercase; }
+.footer-col a:hover { color: #FFF5CA; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; display: flex; justify-content: space-between; font-family: 'Montserrat', sans-serif; font-size: 10px; color: rgba(255,245,202,0.4); letter-spacing: 1px; }
+
+/* ========== ANIMATIONS ========== */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1100px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 80px; }
+  .contact-hero .hero-title { font-size: 72px; }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; height: 64px; }
+  .nav-logo-img { height: 100px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .contact-hero { padding: 120px 24px 60px; }
+  .contact-hero .hero-title { font-size: 48px; }
+  .contact-grid-section { padding: 60px 24px; }
+  .contact-form-col { padding: 40px 24px; }
+  .footer { padding: 80px 24px 40px; }
+  .footer-top { flex-direction: column; gap: 60px; }
+  .footer-cols { flex-direction: column; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+  .footer-brand img { height: 140px; }
+}
+
+
+
+/* Responsive Typography & Layout Patch */
+@media (max-width: 1024px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: clamp(40px, 8vw, 90px) !important; }
+}
+@media (max-width: 768px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .featured-title, .hl-word { font-size: clamp(32px, 10vw, 48px) !important; line-height: 1.1 !important; }
+    .page-hero-subtitle, .teaser-subtitle, .blog-hero-subtitle, .hero-sub { font-size: 18px !important; }
+    
+    /* Grid Resets */
+    .specs-grid, .directory-grid, .values-grid, .gallery-grid, .prop-grid, .blog-grid, .blog-grid, .reach-grid { 
+        grid-template-columns: 1fr !important; gap: 40px !important; 
+    }
+    
+    /* Manual Grid Patch (for un-classed grids) */
+    div[style*="display: grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    
+    .feat-item { flex-direction: column !important; gap: 16px !important; }
+    .feat-name, .feat-desc { width: 100% !important; font-size: 24px !important; }
+    .feat-desc { font-size: 16px !important; }
+    .who-list-item { flex-direction: column !important; align-items: flex-start !important; }
+    .who-list-title { width: 100% !important; font-size: 32px !important; margin-bottom: 12px !important; }
+    .who-list-desc { width: 100% !important; }
+    .member-tile { padding: 24px !important; }
+    .blog-title { font-size: 28px !important; }
+    
+    /* Centering Overrides for Index Hero if needed */
+    .hero { padding: 80px 24px !important; }
+}
+@media (max-width: 480px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: 32px !important; }
+    .page-hero-subtitle, .hero-sub { font-size: 16px !important; }
+    
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+}
+
+
+/* Contact Form Styles */
+.contact-form-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.contact-form-wrapper h3 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px;
+  color: #233D00;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.tnc-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.tnc-form input,
+.tnc-form textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid rgba(45,58,46,0.2);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #18251A;
+  background: #FFFFFF;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.tnc-form input:focus,
+.tnc-form textarea:focus {
+  outline: none;
+  border-color: #9EB18B;
+}
+
+.tnc-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.tnc-form button[type="submit"] {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-status {
+  margin-top: 20px;
+  padding: 16px;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  border-radius: 4px;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: rgba(158,177,139,0.15);
+  color: #233D00;
+  border: 1px solid rgba(158,177,139,0.3);
+}
+
+.form-status.error {
+  display: block;
+  background: rgba(217,83,79,0.1);
+  color: #d9534f;
+  border: 1px solid rgba(217,83,79,0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .contact-form-wrapper {
+    padding: 40px 20px;
+  }
+  
+  .contact-form-wrapper h3 {
+    font-size: 28px;
+  }
+  
+  .tnc-form input,
+  .tnc-form textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* ========== MASTER RESPONSIVENESS PATCH ========== */
+@media (max-width: 768px) {
+    /* Global Reset & Overflow Protection */
+    html, body { 
+        overflow-x: hidden !important; 
+        width: 100% !important; 
+        position: relative !important;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Container & Section Unified Padding */
+    section, .section-pad, .hero, .about, .vision, .who, .properties, .process, .directory, .testimonial, .footer, .contact, .manifesto-strip, .intro, .page-hero, .property-hero-title, .prop-intro, .property-details-split, .curated-gallery, .floor-plan-section, .neighbourhood-note, .property-enquiry {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: auto !important;
+    }
+
+    /* Typography Master Scaling */
+    h1 { font-size: clamp(32px, 12vw, 48px) !important; line-height: 1.1 !important; }
+    h2 { font-size: clamp(28px, 10vw, 42px) !important; line-height: 1.1 !important; }
+    h3 { font-size: clamp(24px, 8vw, 36px) !important; line-height: 1.2 !important; }
+    p, .about-text, .member-bio, .process-step-desc, .hood-desc { font-size: 16px !important; line-height: 1.6 !important; }
+
+    /* Hero Section Master Override */
+    .hero { min-height: 100vh !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: 100px !important; }
+    .hero-title-main { display: block !important; width: 100% !important; text-align: center !important; }
+    .hl-line { 
+        display: block !important; 
+        width: 100% !important; 
+        margin-bottom: 12px !important;
+        overflow: visible !important;
+    }
+    .hl-word {
+        font-size: clamp(32px, 11vw, 56px) !important;
+        white-space: normal !important;
+        text-align: center !important;
+        display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        line-height: 1.1 !important;
+    }
+    .hl-word.offset, .hl-word.indent { margin-left: 0 !important; padding-left: 0 !important; }
+    .hero-text-block { width: 100% !important; align-items: center !important; text-align: center !important; }
+    .hero-sub { font-size: 18px !important; max-width: 100% !important; text-align: center !important; margin: 24px auto 0 !important; }
+    .page-hero-title { font-size: clamp(32px, 10vw, 48px) !important; text-align: center !important; }
+
+    /* Forms & Subscriptions (Waitlist & Contact) */
+    .waitlist-wrapper, .contact-form-wrapper, .collective-form-wrapper { 
+        width: 100% !important; 
+        max-width: 100% !important; 
+        padding: 40px 0 !important; 
+        margin: 0 auto !important; 
+    }
+    .waitlist-inputs, .contact-btns, .form-row, div[style*="display: flex"][style*="gap"], div[style*="display:flex"][style*="gap"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .waitlist-inputs input, .waitlist-inputs button, .tnc-form input, .tnc-form textarea, .tnc-form select, .btn, .nav-cta {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: none !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid & Layout Refinement */
+    .prop-grid, .dir-grid, .footer-cols, .about-inner, .specs-grid, .directory-grid, .values-grid, .gallery-grid, .process-list, .reach-grid, .who-list, .footer-inner, .hero-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    .about-col-left, .about-col-right { width: 100% !important; padding: 0 !important; text-align: center !important; }
+    .process-row { flex-direction: column !important; align-items: center !important; text-align: center !important; padding: 40px 0 !important; }
+    .process-num { font-size: 50px !important; width: 100% !important; margin-bottom: 12px !important; text-align: center !important; }
+    
+    /* Listing Specifics */
+    .property-hero-title { text-align: center !important; padding: 120px 20px 40px !important; }
+    .prop-hero-meta { justify-content: center !important; gap: 20px !important; margin-bottom: 24px !important; }
+    .hero-meta-item { border: none !important; padding: 10px !important; width: 100% !important; }
+
+    /* Global UI Elements */
+    .nav { padding: 0 20px !important; height: 60px !important; }
+    .nav-logo-img, .nav-logo img { height: 70px !important; width: auto !important; margin: 0 !important; }
+    .hamburger { display: flex !important; }
+    .nav-right { display: none !important; }
+    
+    .contact-box { flex-direction: column !important; border-radius: 0 !important; }
+    .contact-box-left { padding: 40px 20px !important; width: 100% !important; }
+    
+    .footer-top { flex-direction: column !important; gap: 40px !important; align-items: center !important; }
+    .footer-brand img { height: 100px !important; margin: 0 auto !important; }
+    .footer-bottom { flex-direction: column !important; gap: 16px !important; }
+    
+    /* Reveal Animation Bypass for Mobile (prevents stutter) */
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+@media (max-width: 480px) {
+    .hl-word, .page-hero-title, h1 { font-size: 32px !important; }
+    h2 { font-size: 28px !important; }
+    .section-transition { font-size: 13px !important; }
+}</style>
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <a href="/" class="nav-logo"><img src="logo.png" class="nav-logo-img" alt="TNC"></a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="listings.html">Listings</a></li>
+      
+      <li><a href="collective.html">Collective</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="close-btn" onclick="toggleMenu()" style="position:absolute; top:30px; right:30px; font-size:32px; cursor:pointer;">✕</div>
+  <a href="listings.html" onclick="toggleMenu()">Listings</a>
+  
+  <a href="collective.html" onclick="toggleMenu()">Collective</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+</div>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="hero-label reveal">Get in touch</div>
+  <h1 class="hero-title reveal" style="transition-delay: 0.1s;">Improve the <br>conversation.</h1>
+</section>
+
+<!-- CONTACT GRID -->
+<section class="contact-grid-section">
+  <div class="contact-grid">
+    
+    <!-- LEFT: INFO -->
+
+
+    <!-- RIGHT: FORM -->
+    <div class="contact-form-col reveal" style="transition-delay: 0.2s;">
+      <div class="contact-form-wrapper" style="padding: 0;">
+        <h3>Send us a message</h3>
+        <p style="opacity: 0.7; margin-bottom: 32px; text-align: center;">We typically reply within a few hours.</p>
+        
+        <form id="contactForm" class="tnc-form">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your Name" required>
+          </div>
+          
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Your Email" required>
+          </div>
+          
+          <div class="form-group">
+            <input type="tel" name="phone" placeholder="Your Phone (optional)">
+          </div>
+          
+          <div class="form-group">
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn" style="width: 100%; border-radius: 0;">Send Message</button>
+          
+          <div class="form-status" id="contactStatus"></div>
+        </form>
+        
+        <p style="text-align: center; margin-top: 24px; font-size: 14px; opacity: 0.6;">
+          Or reach us directly via 
+          <a href="https://wa.me/916263207457" style="color: #9EB18B;">WhatsApp</a> or 
+          <a href="mailto:theneighbourhoodcollective.in@gmail.com" style="color: #9EB18B;">Email</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="TNC">
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="footer-col-title">Platfrom</div>
+          <ul>
+            <li><a href="listings.html">Listings</a></li>
+            <li><a href="collective.html">Collective</a></li>
+            
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="advertise.html">Advertise</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 THE NEIGHBOURHOOD COLLECTIVE</div>
+      <div>REAL ESTATE IN INDORE. WITHOUT THE CHAOS.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){var menu=document.getElementById('mobileMenu');if(menu)menu.classList.toggle('open')}
+
+const revealCallback = (entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+};
+const revealObserver = new IntersectionObserver(revealCallback,{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+
+<script>
+(function() {
+  const CONTACT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby30ygTVuJqlov4MXvlT-awD1Lvqu7ceIBrsSyarCnLWbY5dZDhEEiNhEDYlgj_TUlY/exec';
+  
+  const contactForm = document.getElementById('contactForm');
+  
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const statusDiv = document.getElementById('contactStatus');
+      const formData = new FormData(this);
+      
+      // Disable button and show loading
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusDiv.textContent = '';
+      statusDiv.className = 'form-status';
+      
+      // Convert FormData to JSON object
+      const data = {};
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+      
+      // Send to Google Apps Script
+      fetch(CONTACT_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        // Success
+        statusDiv.textContent = '✓ Message sent successfully! We\'ll get back to you within a few hours.';
+        statusDiv.className = 'form-status success';
+        contactForm.reset();
+        
+        // Re-enable button after 3 seconds
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }, 3000);
+      })
+      .catch((error) => {
+        // Error
+        console.error('Form submission error:', error);
+        statusDiv.textContent = '✗ Something went wrong. Please try WhatsApp or email instead.';
+        statusDiv.className = 'form-status error';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

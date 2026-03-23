@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- SEO & Open Graph Tags -->
+<meta name="description" content="The Neighbourhood Collective is reimagining real estate in Indore with a curated, editorial, and calm approach to property transactions.">
+<meta property="og:title" content="The Neighbourhood Collective - Editorial Real Estate in Indore">
+<meta property="og:description" content="Structured, calm, and respectful property transactions for buyers, designers, and developers.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1628170068307-2a4fe5a10ee9?q=80&w=2670&auto=format&fit=crop">
+<meta property="og:type" content="website">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertise - The Neighbourhood Collective</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument Serif:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter', sans-serif;color:#18251A;background:#FFF5CA;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:#9EB18B;color:#fff}
+.container{max-width:1200px;margin:0 auto;padding:0 60px}
+.divider-top { border-top: 1px solid rgba(45,58,46,0.08); }
+
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* STORY SECTIONS */
+.story-section{padding:120px 60px;background:#fff}
+.story-section:nth-child(even){background:#FFF5CA}
+.story-inner{max-width:800px;margin:0 auto}
+.story-label{font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;letter-spacing:4px;color:#9EB18B;text-transform:uppercase;margin-bottom:40px;font-weight:500}
+.story-title{font-family:'Instrument Serif',serif;font-size:48px;color:#233D00;margin-bottom:36px;line-height:1.2;font-weight:400}
+.story-text{font-family:'Inter',serif;font-size:18px;color:#18251A;line-height:1.9;margin-bottom:28px}
+.story-text:last-child{margin-bottom:0}
+.story-divider{width:40px;height:1px;background:#233D00;margin:80px 0}
+
+/* VALUES GRID */
+.values-section{background:#233D00;padding:140px 60px;color:#FFF5CA}
+.values-inner{max-width:1100px;margin:0 auto}
+.values-title{font-family:'Instrument Serif',serif;font-size:48px;margin-bottom:80px;line-height:1.2;font-weight:400}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:80px}
+.value-item{padding-bottom:48px;border-bottom:1px solid rgba(255,245,202,0.15)}
+.value-item:last-child{border-bottom:none}
+.value-name{font-family:'Instrument Serif',serif;font-size:22px;color:#FFF5CA;margin-bottom:20px;font-weight:400}
+.value-desc{font-family:'Inter',serif;font-size:16px;line-height:1.8;opacity:0.9}
+
+/* NAVIGATION */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:72px;display:flex;justify-content:space-between;align-items:center;background:rgba(45,58,46,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(35,61,0,0.08)}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:16px;color:#FFF5CA;letter-spacing:3px;font-weight:500;text-decoration:none;transition:color 0.4s}
+.nav-logo img{height:128px;width:auto}
+.nav-right{display:flex;align-items:center;gap:40px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links li a{font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;font-weight:500;color:#FFF5CA;letter-spacing:3px;text-transform:uppercase;position:relative;padding-bottom:4px;transition:color 0.3s;text-decoration:none}
+.nav-links li a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:#233D00;transition:width 0.3s}
+.nav-links li a:hover{color:#9EB18B}
+.nav-links li a:hover::after{width:100%}
+.nav-cta{font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#2D3A2E;background:#9EB18B;padding:10px 24px;text-decoration:none;transition:all 0.3s}
+.nav-cta:hover{background:#233D00;color:#FFF5CA}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:6px;padding:8px}
+.hamburger span{width:22px;height:1.5px;background:#FFF5CA;transition:background 0.4s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFF5CA;z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:32px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Instrument Serif',serif;font-size:24px;color:#233D00;text-decoration:none}
+.mobile-menu .close-btn{position:absolute;top:24px;right:24px;font-size:28px;color:#233D00;cursor:pointer;font-family:'Montserrat',sans-serif}
+
+/* PAGE HERO */
+.page-hero{padding:120px 100px 140px;text-align:left;background:#2D3A2E;position:relative;border-bottom:none;margin-top:80px;display:flex;flex-direction:column;justify-content:flex-end;min-height:50vh;}
+.page-hero-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:5px;color:#9EB18B;text-transform:uppercase;margin-bottom:24px;}
+.page-hero-title{font-family:'Instrument Serif',serif;font-size:110px;font-weight:400;color:#FFF5CA;margin:0;line-height:0.95;letter-spacing:-1px;}
+.page-hero-subtitle{font-family:'Inter',sans-serif;font-size:24px;font-weight:300;color:#9EB18B;margin-top:32px;max-width:700px;}
+
+
+.intro{background:#fff;padding:100px 60px;text-align:center}
+.intro-inner{max-width:700px;margin:0 auto}
+.intro-text{font-family:'Inter',serif;font-size:18px;color:#18251A;line-height:1.8;margin-top:28px}
+
+/* FOOTER */
+.footer{background:#2D3A2E;padding:60px 60px 32px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start}
+.footer-brand{margin-bottom:0}
+.footer-brand img{height:200px;width:auto;filter:brightness(10);-webkit-filter:brightness(10)}
+.footer-cols{display:flex;gap:80px}
+.footer-col-title{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;color:#9EB18B;text-transform:uppercase;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:12px}
+.footer-col ul li a{font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;letter-spacing:2px;color:#9EB18B;text-transform:uppercase;transition:color 0.3s}
+.footer-col ul li a:hover{color:#FFF5CA}
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:40px 0 24px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;color:#555}
+.footer-tagline{font-family:'Inter',serif;font-size:12px;font-style:italic;color:#9EB18B}
+
+/* ========== ANIMATIONS & REVEALS ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  html,body{overflow-x:hidden}
+  .nav{padding:0 20px;height:64px}
+  .nav-right{display:none}
+  .hamburger{display:flex}
+  .nav-logo img{height:90px;width:auto}
+  .page-hero{padding:0 20px 60px;min-height:70vh;margin-top:64px;justify-content:center;text-align:center}
+  .page-hero-title{font-size:38px;line-height:1.1;letter-spacing:0}
+  .page-hero-subtitle{font-size:16px;margin:24px auto 0}
+  .reach-grid{grid-template-columns:1fr;gap:20px}
+  .opp-item{flex-direction:column;gap:12px;align-items:flex-start}
+  .opp-title{width:100%}
+  .footer{padding:40px 20px 24px}
+  .footer-top{flex-direction:column;gap:24px}
+  .footer-cols{flex-direction:column;gap:24px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .footer-brand img{height:100px !important}
+}
+@media(max-width:480px){
+  .nav-logo img{height:75px}
+  .page-hero-title{font-size:30px}
+}
+
+
+/* ADVERTISE SPECIFIC */
+.reach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 60px; }
+.reach-item { padding: 40px; background: #fff; border: 1px solid rgba(24,37,26,0.05); }
+.reach-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: #233D00; margin-bottom: 16px; font-weight: 400; }
+.reach-desc { font-family: 'Inter', sans-serif; font-size: 15px; color: #18251A; line-height: 1.6; opacity: 0.8; }
+
+.opps-section { background: #fff; padding: 120px 60px; }
+.opps-list { max-width: 800px; margin: 0 auto; }
+.opp-item { padding: 40px 0; border-bottom: 1px solid rgba(35,61,0,0.1); display: flex; justify-content: space-between; align-items: baseline; gap: 40px; }
+.opp-item:first-child { border-top: 1px solid rgba(35,61,0,0.1); }
+.opp-title { font-family: 'Instrument Serif', serif; font-size: 32px; color: #233D00; font-weight: 400; width: 40%; flex-shrink: 0; }
+.opp-desc { font-family: 'Inter', sans-serif; font-size: 16px; color: #18251A; line-height: 1.6; opacity: 0.8; }
+
+.partners-section { background: #FFF5CA; padding: 120px 60px; }
+.partners-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+.partners-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 60px; }
+.partner-tag { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #233D00; padding: 16px 32px; background: rgba(35,61,0,0.04); border-radius: 2px; border: 1px solid rgba(35,61,0,0.1); }
+
+.cta-section { background: #2D3A2E; padding: 140px 60px; text-align: center; color: #FFF5CA; margin-top: 60px; }
+.cta-title { font-family: 'Instrument Serif', serif; font-size: 64px; font-weight: 400; margin-bottom: 32px; }
+.cta-desc { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.6; opacity: 0.8; max-width: 500px; margin: 0 auto 48px; }
+.cta-buttons { display: flex; justify-content: center; gap: 24px; }
+.cta-btn-primary { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 20px 40px; background: #9EB18B; color: #2D3A2E; transition: all 0.4s ease; text-decoration: none; display: inline-block; }
+.cta-btn-primary:hover { background: #FFF5CA; }
+.cta-btn-secondary { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 20px 40px; border: 1px solid rgba(255,245,202,0.3); color: #FFF5CA; transition: all 0.4s ease; text-decoration: none; display: inline-block;}
+.cta-btn-secondary:hover { border-color: #FFF5CA; }
+
+/* ========== ANIMATIONS & REVEALS ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  html,body{overflow-x:hidden}
+  .nav{padding:0 20px;height:64px}
+  .nav-right{display:none}
+  .hamburger{display:flex}
+  .nav-logo img{height:90px;width:auto}
+  .page-hero{padding:0 20px 60px;min-height:70vh;margin-top:64px;justify-content:center;text-align:center}
+  .page-hero-title{font-size:38px;line-height:1.1;letter-spacing:0}
+  .page-hero-subtitle{font-size:16px;margin:24px auto 0}
+  .story-section,.opps-section,.partners-section{padding:80px 20px}
+  .story-title{font-size:28px}
+  .opp-item{flex-direction:column;gap:12px;align-items:flex-start}
+  .opp-title{width:100%}
+  .reach-grid{grid-template-columns:1fr;gap:20px}
+  .cta-section{padding:80px 20px}
+  .cta-title{font-size:36px}
+  .cta-buttons{flex-direction:column;gap:16px}
+  .footer{padding:40px 20px 24px}
+  .footer-top{flex-direction:column;gap:24px}
+  .footer-cols{flex-direction:column;gap:24px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .footer-brand img{height:100px !important}
+}
+@media(max-width:480px){
+  .nav-logo img{height:75px}
+  .page-hero-title{font-size:30px}
+}
+
+
+
+
+/* Responsive Typography & Layout Patch */
+@media (max-width: 1024px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: clamp(40px, 8vw, 90px) !important; }
+}
+@media (max-width: 768px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .featured-title, .hl-word { font-size: clamp(32px, 10vw, 48px) !important; line-height: 1.1 !important; }
+    .page-hero-subtitle, .teaser-subtitle, .blog-hero-subtitle, .hero-sub { font-size: 18px !important; }
+    
+    /* Grid Resets */
+    .specs-grid, .directory-grid, .values-grid, .gallery-grid, .prop-grid, .blog-grid, .blog-grid, .reach-grid { 
+        grid-template-columns: 1fr !important; gap: 40px !important; 
+    }
+    
+    /* Manual Grid Patch (for un-classed grids) */
+    div[style*="display: grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    
+    .feat-item { flex-direction: column !important; gap: 16px !important; }
+    .feat-name, .feat-desc { width: 100% !important; font-size: 24px !important; }
+    .feat-desc { font-size: 16px !important; }
+    .who-list-item { flex-direction: column !important; align-items: flex-start !important; }
+    .who-list-title { width: 100% !important; font-size: 32px !important; margin-bottom: 12px !important; }
+    .who-list-desc { width: 100% !important; }
+    .member-tile { padding: 24px !important; }
+    .blog-title { font-size: 28px !important; }
+    
+    /* Centering Overrides for Index Hero if needed */
+    .hero { padding: 80px 24px !important; }
+}
+@media (max-width: 480px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: 32px !important; }
+    .page-hero-subtitle, .hero-sub { font-size: 16px !important; }
+    
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+}
+
+
+/* ========== MASTER RESPONSIVENESS PATCH ========== */
+@media (max-width: 768px) {
+    /* Global Reset & Overflow Protection */
+    html, body { 
+        overflow-x: hidden !important; 
+        width: 100% !important; 
+        position: relative !important;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Container & Section Unified Padding */
+    section, .section-pad, .hero, .about, .vision, .who, .properties, .process, .directory, .testimonial, .footer, .contact, .manifesto-strip, .intro, .page-hero, .property-hero-title, .prop-intro, .property-details-split, .curated-gallery, .floor-plan-section, .neighbourhood-note, .property-enquiry {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: auto !important;
+    }
+
+    /* Typography Master Scaling */
+    h1 { font-size: clamp(32px, 12vw, 48px) !important; line-height: 1.1 !important; }
+    h2 { font-size: clamp(28px, 10vw, 42px) !important; line-height: 1.1 !important; }
+    h3 { font-size: clamp(24px, 8vw, 36px) !important; line-height: 1.2 !important; }
+    p, .about-text, .member-bio, .process-step-desc, .hood-desc { font-size: 16px !important; line-height: 1.6 !important; }
+
+    /* Hero Section Master Override */
+    .hero { min-height: 100vh !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: 100px !important; }
+    .hero-title-main { display: block !important; width: 100% !important; text-align: center !important; }
+    .hl-line { 
+        display: block !important; 
+        width: 100% !important; 
+        margin-bottom: 12px !important;
+        overflow: visible !important;
+    }
+    .hl-word {
+        font-size: clamp(32px, 11vw, 56px) !important;
+        white-space: normal !important;
+        text-align: center !important;
+        display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        line-height: 1.1 !important;
+    }
+    .hl-word.offset, .hl-word.indent { margin-left: 0 !important; padding-left: 0 !important; }
+    .hero-text-block { width: 100% !important; align-items: center !important; text-align: center !important; }
+    .hero-sub { font-size: 18px !important; max-width: 100% !important; text-align: center !important; margin: 24px auto 0 !important; }
+    .page-hero-title { font-size: clamp(32px, 10vw, 48px) !important; text-align: center !important; }
+
+    /* Forms & Subscriptions (Waitlist & Contact) */
+    .waitlist-wrapper, .contact-form-wrapper, .collective-form-wrapper { 
+        width: 100% !important; 
+        max-width: 100% !important; 
+        padding: 40px 0 !important; 
+        margin: 0 auto !important; 
+    }
+    .waitlist-inputs, .contact-btns, .form-row, div[style*="display: flex"][style*="gap"], div[style*="display:flex"][style*="gap"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .waitlist-inputs input, .waitlist-inputs button, .tnc-form input, .tnc-form textarea, .tnc-form select, .btn, .nav-cta {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: none !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid & Layout Refinement */
+    .prop-grid, .dir-grid, .footer-cols, .about-inner, .specs-grid, .directory-grid, .values-grid, .gallery-grid, .process-list, .reach-grid, .who-list, .footer-inner, .hero-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    .about-col-left, .about-col-right { width: 100% !important; padding: 0 !important; text-align: center !important; }
+    .process-row { flex-direction: column !important; align-items: center !important; text-align: center !important; padding: 40px 0 !important; }
+    .process-num { font-size: 50px !important; width: 100% !important; margin-bottom: 12px !important; text-align: center !important; }
+    
+    /* Listing Specifics */
+    .property-hero-title { text-align: center !important; padding: 120px 20px 40px !important; }
+    .prop-hero-meta { justify-content: center !important; gap: 20px !important; margin-bottom: 24px !important; }
+    .hero-meta-item { border: none !important; padding: 10px !important; width: 100% !important; }
+
+    /* Global UI Elements */
+    .nav { padding: 0 20px !important; height: 60px !important; }
+    .nav-logo-img, .nav-logo img { height: 70px !important; width: auto !important; margin: 0 !important; }
+    .hamburger { display: flex !important; }
+    .nav-right { display: none !important; }
+    
+    .contact-box { flex-direction: column !important; border-radius: 0 !important; }
+    .contact-box-left { padding: 40px 20px !important; width: 100% !important; }
+    
+    .footer-top { flex-direction: column !important; gap: 40px !important; align-items: center !important; }
+    .footer-brand img { height: 100px !important; margin: 0 auto !important; }
+    .footer-bottom { flex-direction: column !important; gap: 16px !important; }
+    
+    /* Reveal Animation Bypass for Mobile (prevents stutter) */
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+@media (max-width: 480px) {
+    .hl-word, .page-hero-title, h1 { font-size: 32px !important; }
+    h2 { font-size: 28px !important; }
+    .section-transition { font-size: 13px !important; }
+}</style>
+
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="navbar">
+  <a href="/" class="nav-logo"><img src="logo.png" alt="The Neighbourhood Collective" /></a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="listings.html">Listings</a></li>
+      
+      <li><a href="collective.html">Collective</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="close-btn" onclick="toggleMenu()">✕</div>
+  <a href="listings.html" onclick="toggleMenu()">Listings</a>
+  
+  <a href="collective.html" onclick="toggleMenu()">Collective</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="index.html#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="label page-hero-label reveal">Advertise</div>
+  <h1 class="page-hero-title reveal reveal-delay-1">Strategic Exposure.</h1>
+  <p class="page-hero-subtitle reveal reveal-delay-2">Connect your brand or development with Indore's most affluent homeowners, designers, and investors through our curated platform.</p>
+</section>
+
+<!-- WHY TNC -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-label">Why TNC</div>
+    <h2 class="story-title">Not Mass-Market Advertising</h2>
+    <p class="story-text">We don't do banner ads, pop-ups, or irrelevant placements. Our audience comes to us for curation, trust, and a refined editorial presentation. When you partner with The Neighbourhood Collective, you align your brand with these same values.</p>
+    <p class="story-text">We craft bespoke collaborations that feel organic to our platform and highly valuable to our community.</p>
+  </div>
+</section>
+
+<!-- WHO YOU REACH -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="story-label" style="color:#9EB18B; margin-bottom: 24px;">Audience</div>
+    <h2 class="values-title" style="margin-bottom: 0;">Who You Reach</h2>
+    <div class="reach-grid divider-top">
+      <div class="reach-item">
+        <div class="reach-title">Buyers</div>
+        <div class="reach-desc">High-intent individuals looking for premium, thoughtfully designed properties in Indore.</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-title">Designers</div>
+        <div class="reach-desc">Leading architects and interior designers shaping the city's built environment.</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-title">Developers</div>
+        <div class="reach-desc">Quality-first builders developing the next generation of real estate projects.</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-title">Investors</div>
+        <div class="reach-desc">Sophisticated stakeholders focused on emerging, high-value neighborhoods.</div>
+      </div>
+      <div class="reach-item" style="grid-column: 1 / -1; max-width: 400px; margin: 0 auto; text-align: center;">
+        <div class="reach-title">Enthusiasts</div>
+        <div class="reach-desc">A design-conscious audience passionate about architecture, interiors, and lifestyle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVERTISING OPPORTUNITIES -->
+<section class="opps-section divider-top">
+  <div class="story-inner" style="margin-bottom: 60px;">
+    <div class="story-label">Opportunities</div>
+    <h2 class="story-title">How We Collaborate</h2>
+  </div>
+  <div class="opps-list">
+    <div class="opp-item">
+      <div class="opp-title">Featured Placements</div>
+      <div class="opp-desc">Highlight premium properties or developments directly to an active, high-intent buyer audience through our curated listings.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-title">Sponsored Editorial</div>
+      <div class="opp-desc">In-depth stories, interviews, and features crafted by our team that seamlessly integrate your brand's narrative into our platform.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-title">Directory Spotlight</div>
+      <div class="opp-desc">Prime visibility within The Collective directory, placing your services in front of active buyers and developers.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-title">Newsletter & Social</div>
+      <div class="opp-desc">Curated Instagram collaborations reaching a highly engaged community.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-title">Brand Partnerships</div>
+      <div class="opp-desc">Bespoke integrations for lifestyle, banking, and luxury brands that add tangible value to our audience's property journey.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SHOULD WORK WITH US -->
+<section class="partners-section divider-top">
+  <div class="partners-inner">
+    <div class="story-label">Ideal Partners</div>
+    <h2 class="story-title" style="margin-bottom: 24px;">Who Should Work With Us</h2>
+    <p class="story-text" style="max-width: 600px; margin: 0 auto; text-align: center;">We partner with organizations that share our commitment to quality, design, and transparency in Indore.</p>
+    <div class="partners-list">
+      <div class="partner-tag">Premium Developers</div>
+      <div class="partner-tag">Architecture Studios</div>
+      <div class="partner-tag">Interior Designers</div>
+      <div class="partner-tag">Furniture & Home Brands</div>
+      <div class="partner-tag">Banks & Loan Partners</div>
+      <div class="partner-tag">Luxury Services</div>
+      <div class="partner-tag">Hospitality Brands</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="story-section" style="text-align: center;">
+  <div class="story-inner">
+    <div class="story-label">Our Approach</div>
+    <h2 class="story-title">Selective Partnerships</h2>
+    <p class="story-text">We prioritize quality over quantity. Every collaboration on The Neighbourhood Collective must be a strong brand fit, ensuring that our audience receives content and recommendations they actually trust. If you have an idea for a custom collaboration, we are always open to a conversation.</p>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section divider-top">
+  <h2 class="cta-title">Let's build something aligned.</h2>
+  <p class="cta-desc">Reach out to discuss partnership opportunities, request our media kit, or explore how we can improve your brand's presence in Indore.</p>
+  <div class="cta-buttons">
+    <a href="mailto:theneighbourhoodcollective.in@gmail.com?subject=Media%20Kit%20Request" class="cta-btn-primary">Request Media Kit</a>
+    <a href="index.html#contact" class="cta-btn-secondary">Contact Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="The Neighbourhood Collective" />
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="footer-col-title">Explore</div>
+          <ul>
+            <li><a href="listings.html">Listings</a></li>
+            
+            <li><a href="collective.html">Directory</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">The Collective</div>
+          <ul>
+            <li><a href="for-buyers.html">For Buyers</a></li>
+            <li><a href="for-designers.html">For Designers</a></li>
+            <li><a href="for-developers.html">For Developers</a></li>
+            <li><a href="for-investors.html">For Investors</a></li>
+            <li><a href="advertise.html">Advertise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Connect</div>
+          <ul>
+            <li><a href="https://www.instagram.com/theneighbourhoodcollective.in/">Instagram</a></li>
+            
+            <li><a href="https://wa.me/916263207457?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20TNC">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 The Neighbourhood Collective. All rights reserved.</div>
+      <div class="footer-tagline">Real estate in Indore. Without the chaos.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+function toggleMenu(){var menu=document.getElementById('mobileMenu');if(menu)menu.classList.toggle('open')}
+
+// Intersection Observer for Reveal animations
+const revealCallback = (entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+};
+
+const revealObserver = new IntersectionObserver(revealCallback, {
+  threshold: 0.1
+});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>

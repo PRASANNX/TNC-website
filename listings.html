@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- SEO & Open Graph Tags -->
+<meta name="description" content="The TNC Listing Collection is a curated selection of Indore's most architecturally significant properties, arriving soon.">
+<meta property="og:title" content="The Listing Collection - The Neighbourhood Collective">
+<meta property="og:description" content="Curated. Verified. Significant. Reimagining property discovery in Indore.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1628170068307-2a4fe5a10ee9?q=80&w=2670&auto=format&fit=crop">
+<meta property="og:type" content="website">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Listing Collection - Coming Soon</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument Serif:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter', sans-serif;color:#FFF5CA;background:#18251A;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 60px}
+
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.divider-top { border-top: 1px solid rgba(255,245,202,0.08); }
+.divider-top-dark { border-top: 1px solid rgba(24,37,26,0.1); }
+
+/* NAVIGATION */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;justify-content:space-between;align-items:center;background:rgba(24,37,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,245,202,0.05)}
+.nav-logo-img{height:128px;width:auto}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:'Montserrat',sans-serif;font-size:9px;color:rgba(255,245,202,0.7);letter-spacing:3px;text-transform:uppercase;transition:color 0.4s}
+.nav-links a:hover{color:#FFF5CA}
+
+/* HERO */
+.teaser-hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;background:url('https://images.unsplash.com/photo-1600585154340-be6199f7d009?q=80&w=2670&auto=format&fit=crop') center/cover;position:relative}
+.teaser-hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(24,37,26,0.85)}
+.teaser-content{position:relative;z-index:2;max-width:800px}
+.teaser-title{font-family:'Instrument Serif',serif;font-size:90px;line-height:0.95;margin-bottom:32px;letter-spacing:-2px}
+.teaser-subtitle{font-family:'Inter',sans-serif;font-size:24px;color:#9EB18B;margin-bottom:48px;font-weight:300}
+
+/* SPECS SECTION */
+.specs-section{padding:140px 60px;background:#FFF5CA;color:#18251A}
+.specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:100px;margin-top:80px}
+.spec-item{border-top:1px solid rgba(24,37,26,0.1);padding-top:40px}
+.spec-title{font-family:'Instrument Serif',serif;font-size:32px;margin-bottom:20px;color:#233D00}
+.spec-desc{font-size:16px;line-height:1.7;opacity:0.8;font-weight:300}
+
+/* FEATURES SECTION */
+.features-section{padding:140px 60px;background:#233D00;color:#FFF5CA}
+.feat-item{display:flex;justify-content:space-between;align-items:baseline;padding:48px 0;border-bottom:1px solid rgba(255,245,202,0.1)}
+.feat-name{font-family:'Instrument Serif',serif;font-size:40px;width:40%}
+.feat-desc{width:50%;font-size:18px;opacity:0.8;font-weight:300}
+
+/* CTA */
+.teaser-cta{padding:140px 60px;text-align:center;background:#18251A}
+.teaser-cta-title{font-family:'Instrument Serif',serif;font-size:56px;margin-bottom:40px}
+.cta-btn{display:inline-block;padding:20px 48px;background:#9EB18B;color:#18251A;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;transition:all 0.4s}
+.cta-btn:hover{background:#FFF5CA;transform:translateY(-2px)}
+
+/* REVEALS */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@media(max-width:768px){
+  .teaser-title{font-size:48px}
+  .teaser-subtitle{font-size:18px}
+  .specs-grid{grid-template-columns:1fr;gap:60px}
+  .feat-item{flex-direction:column;gap:12px}
+  .feat-name{width:100%;font-size:28px}
+  .feat-desc{width:100%;font-size:16px}
+  .nav{padding:0 20px;height:64px}
+  .nav-logo-img{height:80px}
+  .nav-links{display:none}
+}
+
+
+
+/* Responsive Typography & Layout Patch */
+@media (max-width: 1024px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: clamp(40px, 8vw, 90px) !important; }
+}
+@media (max-width: 768px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .featured-title, .hl-word { font-size: clamp(32px, 10vw, 48px) !important; line-height: 1.1 !important; }
+    .page-hero-subtitle, .teaser-subtitle, .blog-hero-subtitle, .hero-sub { font-size: 18px !important; }
+    
+    /* Grid Resets */
+    .specs-grid, .directory-grid, .values-grid, .gallery-grid, .prop-grid, .blog-grid, .blog-grid, .reach-grid { 
+        grid-template-columns: 1fr !important; gap: 40px !important; 
+    }
+    
+    /* Manual Grid Patch (for un-classed grids) */
+    div[style*="display: grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    
+    .feat-item { flex-direction: column !important; gap: 16px !important; }
+    .feat-name, .feat-desc { width: 100% !important; font-size: 24px !important; }
+    .feat-desc { font-size: 16px !important; }
+    .who-list-item { flex-direction: column !important; align-items: flex-start !important; }
+    .who-list-title { width: 100% !important; font-size: 32px !important; margin-bottom: 12px !important; }
+    .who-list-desc { width: 100% !important; }
+    .member-tile { padding: 24px !important; }
+    .blog-title { font-size: 28px !important; }
+    
+    /* Centering Overrides for Index Hero if needed */
+    .hero { padding: 80px 24px !important; }
+}
+@media (max-width: 480px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: 32px !important; }
+    .page-hero-subtitle, .hero-sub { font-size: 16px !important; }
+    
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+}
+
+
+/* ========== MASTER RESPONSIVENESS PATCH ========== */
+@media (max-width: 768px) {
+    /* Global Reset & Overflow Protection */
+    html, body { 
+        overflow-x: hidden !important; 
+        width: 100% !important; 
+        position: relative !important;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Container & Section Unified Padding */
+    section, .section-pad, .hero, .about, .vision, .who, .properties, .process, .directory, .testimonial, .footer, .contact, .manifesto-strip, .intro, .page-hero, .property-hero-title, .prop-intro, .property-details-split, .curated-gallery, .floor-plan-section, .neighbourhood-note, .property-enquiry {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: auto !important;
+    }
+
+    /* Typography Master Scaling */
+    h1 { font-size: clamp(32px, 12vw, 48px) !important; line-height: 1.1 !important; }
+    h2 { font-size: clamp(28px, 10vw, 42px) !important; line-height: 1.1 !important; }
+    h3 { font-size: clamp(24px, 8vw, 36px) !important; line-height: 1.2 !important; }
+    p, .about-text, .member-bio, .process-step-desc, .hood-desc { font-size: 16px !important; line-height: 1.6 !important; }
+
+    /* Hero Section Master Override */
+    .hero { min-height: 100vh !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: 100px !important; }
+    .hero-title-main { display: block !important; width: 100% !important; text-align: center !important; }
+    .hl-line { 
+        display: block !important; 
+        width: 100% !important; 
+        margin-bottom: 12px !important;
+        overflow: visible !important;
+    }
+    .hl-word {
+        font-size: clamp(32px, 11vw, 56px) !important;
+        white-space: normal !important;
+        text-align: center !important;
+        display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        line-height: 1.1 !important;
+    }
+    .hl-word.offset, .hl-word.indent { margin-left: 0 !important; padding-left: 0 !important; }
+    .hero-text-block { width: 100% !important; align-items: center !important; text-align: center !important; }
+    .hero-sub { font-size: 18px !important; max-width: 100% !important; text-align: center !important; margin: 24px auto 0 !important; }
+    .page-hero-title { font-size: clamp(32px, 10vw, 48px) !important; text-align: center !important; }
+
+    /* Forms & Subscriptions (Waitlist & Contact) */
+    .waitlist-wrapper, .contact-form-wrapper, .collective-form-wrapper { 
+        width: 100% !important; 
+        max-width: 100% !important; 
+        padding: 40px 0 !important; 
+        margin: 0 auto !important; 
+    }
+    .waitlist-inputs, .contact-btns, .form-row, div[style*="display: flex"][style*="gap"], div[style*="display:flex"][style*="gap"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .waitlist-inputs input, .waitlist-inputs button, .tnc-form input, .tnc-form textarea, .tnc-form select, .btn, .nav-cta {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: none !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid & Layout Refinement */
+    .prop-grid, .dir-grid, .footer-cols, .about-inner, .specs-grid, .directory-grid, .values-grid, .gallery-grid, .process-list, .reach-grid, .who-list, .footer-inner, .hero-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    .about-col-left, .about-col-right { width: 100% !important; padding: 0 !important; text-align: center !important; }
+    .process-row { flex-direction: column !important; align-items: center !important; text-align: center !important; padding: 40px 0 !important; }
+    .process-num { font-size: 50px !important; width: 100% !important; margin-bottom: 12px !important; text-align: center !important; }
+    
+    /* Listing Specifics */
+    .property-hero-title { text-align: center !important; padding: 120px 20px 40px !important; }
+    .prop-hero-meta { justify-content: center !important; gap: 20px !important; margin-bottom: 24px !important; }
+    .hero-meta-item { border: none !important; padding: 10px !important; width: 100% !important; }
+
+    /* Global UI Elements */
+    .nav { padding: 0 20px !important; height: 60px !important; }
+    .nav-logo-img, .nav-logo img { height: 70px !important; width: auto !important; margin: 0 !important; }
+    .hamburger { display: flex !important; }
+    .nav-right { display: none !important; }
+    
+    .contact-box { flex-direction: column !important; border-radius: 0 !important; }
+    .contact-box-left { padding: 40px 20px !important; width: 100% !important; }
+    
+    .footer-top { flex-direction: column !important; gap: 40px !important; align-items: center !important; }
+    .footer-brand img { height: 100px !important; margin: 0 auto !important; }
+    .footer-bottom { flex-direction: column !important; gap: 16px !important; }
+    
+    /* Reveal Animation Bypass for Mobile (prevents stutter) */
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+@media (max-width: 480px) {
+    .hl-word, .page-hero-title, h1 { font-size: 32px !important; }
+    h2 { font-size: 28px !important; }
+    .section-transition { font-size: 13px !important; }
+}</style>
+
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html"><img src="logo.png" class="nav-logo-img" alt="TNC"></a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="listings.html">Listings</a></li>
+      <li><a href="collective.html">Collective</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="teaser-hero">
+  <div class="teaser-content">
+    <div class="label reveal" style="margin-bottom:24px">COMING SOON</div>
+    <h1 class="teaser-title reveal" style="transition-delay:0.1s">The homes worth <br>waiting for.</h1>
+    <p class="teaser-subtitle reveal" style="transition-delay:0.2s">A handpicked collection of Indore's best properties. No fluff. No filler. Just spaces that actually matter.</p>
+  </div>
+</section>
+
+<section class="specs-section divider-top-dark">
+  <div class="container">
+    <div class="label reveal">The TNC Standard</div>
+    <h2 class="teaser-title reveal" style="font-size:64px;color:#233D00;margin-top:24px">What makes a property TNC-worthy?</h2>
+    
+    <div class="specs-grid">
+      <div class="spec-item reveal">
+        <h3 class="spec-title">Architectural Merit</h3>
+        <p class="spec-desc">We only feature homes that were actually designed - not just built. No cookie-cutter layouts. No boring boxes. Only spaces that show thought, care, and vision.</p>
+      </div>
+      <div class="spec-item reveal">
+        <h3 class="spec-title">Legal Due Diligence</h3>
+        <p class="spec-desc">Every property goes through a complete title check and documentation audit before it gets the TNC badge. We handle the legal mess. You focus on finding your home.</p>
+      </div>
+      <div class="spec-item reveal">
+        <h3 class="spec-title">The Neighbourhood Matters</h3>
+        <p class="spec-desc">A great home isn't just about the house - it's about the area. We give you the full picture: what's nearby, what's coming, and whether the location actually makes sense for you.</p>
+      </div>
+      <div class="spec-item reveal">
+        <h3 class="spec-title">Editorial Transparency</h3>
+        <p class="spec-desc">Real photos. Real videos. Real information. No filters, no exaggerations, no "trust me bro" vibes. Just the truth - so you can decide for yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section divider-top">
+  <div class="container">
+    <div class="label reveal">The Experience</div>
+    <h2 class="teaser-title reveal" style="font-size:64px;margin-top:24px">What to expect when we launch</h2>
+    
+    <div class="feat-item reveal">
+      <div class="feat-name">3D Virtual Walkthroughs</div>
+      <div class="feat-desc">Explore every corner of a property before you visit. No guesswork. No surprises. See the space exactly as it is.</div>
+    </div>
+    <div class="feat-item reveal">
+      <div class="feat-name">Private Viewings Only</div>
+      <div class="feat-desc">One property. One time slot. No crowds. No chaos. Just you and the space - the way it should be.</div>
+    </div>
+    <div class="feat-item reveal">
+      <div class="feat-name">Why This Home Works</div>
+      <div class="feat-desc">We break down the design - materials, layout, the thinking behind it. So you understand what you're buying, not just what it looks like.</div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser-cta divider-top">
+  <div class="container">
+    <h2 class="teaser-cta-title reveal">Want to be first?</h2>
+    <p class="teaser-subtitle reveal">Get early access to the collection before anyone else. No spam. Just a heads-up when we go live.</p>
+    <div class="reveal" style="margin-top:48px">
+      <a href="index.html#contact" class="cta-btn">Get Early Access</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const revealCallback = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  };
+  const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>

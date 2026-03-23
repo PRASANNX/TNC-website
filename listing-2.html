@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- SEO & Open Graph Tags -->
+<meta name="description" content="The Neighbourhood Collective is reimagining real estate in Indore with a curated, editorial, and calm approach to property transactions.">
+<meta property="og:title" content="The Neighbourhood Collective - Editorial Real Estate in Indore">
+<meta property="og:description" content="Structured, calm, and respectful property transactions for buyers, designers, and developers.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1628170068307-2a4fe5a10ee9?q=80&w=2670&auto=format&fit=crop">
+<meta property="og:type" content="website">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Featured Listings - The Neighbourhood Collective</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument Serif:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Inter', sans-serif; color: #18251A; background: #FFF5CA; overflow-x: hidden; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+img { max-width: 100%; display: block; height: auto; }
+a { text-decoration: none; color: inherit; }
+::selection { background: #9EB18B; color: #fff; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* NAVIGATION */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 60px; height: 80px; display: flex; justify-content: space-between; align-items: center; background: transparent; transition: all 0.5s ease; border-bottom: 1px solid transparent; }
+
+.nav.scrolled { 
+    background: rgba(45,58,46,0.95);
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px); 
+    border-bottom: 1px solid rgba(35,61,0,0.08); 
+}
+.nav.scrolled .nav-logo, .nav.scrolled .nav-links li a { color: #FFF5CA!important; }
+.nav.scrolled .nav-cta { color: #FFF5CA; border-color: #FFF5CA; }
+.nav.scrolled .hamburger span { background: #FFF5CA; }
+
+.nav-logo { font-family: \'Instrument Serif\', serif; font-size: 14px; color: #2D3A2E; letter-spacing: 4px; font-weight: 400; text-decoration: none; transition: color 0.5s; }
+.nav-logo img{height:128px;width:auto}
+.nav-right { display: flex; align-items: center; gap: 48px; }
+.nav-links { display: flex; gap: 48px; list-style: none; }
+.nav-links li a { font-family: \'Montserrat\', sans-serif; font-size: 9px; font-weight: 500; color: #2D3A2E; letter-spacing: 4px; text-transform: uppercase; position: relative; padding-bottom: 6px; transition: color 0.4s; text-decoration: none; }
+.nav-links li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: #233D00; transition: width 0.4s; }
+.nav-links li a:hover { color: #9EB18B; }
+.nav-links li a:hover::after { width: 100%; }
+.nav-cta { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: #233D00; background: transparent; border: 1px solid #233D00; padding: 11px 28px; text-decoration: none; transition: all 0.4s; }
+.nav-cta:hover { background: #233D00; color: #FFF5CA; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; padding: 8px; }
+.hamburger span { width: 20px; height: 1.5px; background: #2D3A2E; transition: background 0.4s; }
+.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #FFF5CA; z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Instrument Serif', serif; font-size: 20px; color: #233D00; text-decoration: none; }
+.mobile-menu .close-btn { position: absolute; top: 28px; right: 28px; font-size: 24px; color: #233D00; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+
+/* PAGE HERO */
+.page-hero { padding: 200px 100px 140px; text-align: left; background: #2D3A2E; position: relative; border-bottom: none; margin-top: 80px; display: flex; align-items: flex-end; min-height: 60vh; }
+.page-hero-content { position: relative; z-index: 2; max-width: 900px; }
+.page-hero-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 5px; color: #9EB18B; text-transform: uppercase; margin-bottom: 24px; display: block; }
+.page-hero-title { font-family: 'Instrument Serif', serif; font-size: 110px; font-weight: 400; color: #FFF5CA; margin-top: 0; line-height: 0.95; letter-spacing: -1px; }
+.page-hero-subtitle { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 300; color: #9EB18B; margin-top: 32px; max-width: 650px; }
+
+/* PROPERTY DETAIL EDITORIAL CSS */
+.property-hero-title { padding: 220px 60px 80px; max-width: 1400px; margin: 0 auto; text-align: center; background: #FFF5CA; }
+.prop-hero-meta { display: flex; justify-content: center; gap: 32px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #2D3A2E; margin-bottom: 40px; }
+.prop-status { color: #9EB18B; }
+.prop-main-title { font-family: 'Instrument Serif', serif; font-size: 96px; color: #2D3A2E; margin: 0; line-height: 1; font-weight: 400; letter-spacing: -1px; }
+.prop-sub-location { font-family: 'Inter', sans-serif; font-size: 24px; color: #18251A; opacity: 0.6; font-weight: 300; margin-top: 24px; }
+
+.property-hero-image { width: 100%; padding: 0 40px; }
+.property-hero-image img { width: 100%; height: 85vh; object-fit: cover; }
+
+.property-intro { padding: 120px 60px; display: flex; justify-content: center; background: #FFF5CA; }
+.property-intro-text { font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1.8; color: #18251A; font-weight: 300; max-width: 900px; text-align: left; }
+
+.property-details-split { padding: 100px 60px; display: flex; gap: 120px; align-items: flex-start; }
+.prop-specs-col { flex: 0 0 350px; border-top: 1px solid rgba(45,58,46,0.15); }
+.spec-group { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(45,58,46,0.1); }
+.spec-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #9EB18B; }
+.spec-value { font-family: 'Inter', sans-serif; font-size: 14px; color: #2D3A2E; font-weight: 500; text-align: right; }
+
+.prop-desc-col { flex: 1; }
+.desc-heading { font-family: 'Instrument Serif', serif; font-size: 40px; color: #2D3A2E; margin: 0 0 24px; font-weight: 400; }
+.desc-text { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.8; color: #18251A; opacity: 0.8; font-weight: 300; margin-bottom: 64px; max-width: 700px; }
+
+.editorial-spread { display: flex; align-items: stretch; background: #FFFFFF; border-top: 1px solid rgba(45,58,46,0.08); }
+.spread-image { flex: 1.2; }
+.spread-image img { width: 100%; height: 100%; min-height: 600px; object-fit: cover; }
+.spread-text { flex: 1; padding: 120px 80px; display: flex; flex-direction: column; justify-content: center; background: #FFFFFF; }
+.spread-title { font-family: 'Instrument Serif', serif; font-size: 56px; color: #2D3A2E; margin: 0 0 32px; font-weight: 400; }
+.spread-desc { font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.7; color: #18251A; font-weight: 300; }
+
+.curated-gallery { padding: 160px 60px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+.gal-img { width: 100%; height: auto; object-fit: cover; }
+.gal-landscape { grid-column: span 2; height: 80vh; margin-bottom: 40px; }
+.gal-portrait { grid-column: span 1; aspect-ratio: 3/4; }
+
+.floor-plan-section { padding: 120px 60px; text-align: center; border-top: 1px solid rgba(45,58,46,0.1); }
+.floor-plan-header { margin-bottom: 64px; }
+.fp-title { font-family: 'Instrument Serif', serif; font-size: 48px; color: #2D3A2E; margin: 0 0 16px; font-weight: 400; }
+.fp-desc { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #9EB18B; }
+.floor-plan-frame { max-width: 900px; margin: 0 auto; padding: 40px; background: #FFFFFF; border: 1px solid rgba(45,58,46,0.05); }
+.floor-plan-frame img { width: 100%; height: auto; mix-blend-mode: multiply; }
+
+.neighbourhood-note { background: #2D3A2E; padding: 160px 0; color: #FFF5CA; }
+.hood-inner { display: flex; gap: 100px; align-items: center; }
+.hood-text-col { flex: 1; }
+.hood-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #9EB18B; margin-bottom: 32px; }
+.hood-title { font-family: 'Instrument Serif', serif; font-size: 64px; color: #FFF5CA; margin: 0 0 32px; font-weight: 400; line-height: 1; }
+.hood-desc { font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.8; color: rgba(255,245,202,0.8); font-weight: 300; margin-bottom: 48px; }
+.hood-tags { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(158,177,139,0.2); padding-top: 32px; }
+.hood-tags span { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1px; color: #9EB18B; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.hood-tags span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #FFF5CA; }
+.hood-map-col { flex: 1; }
+.map-placeholder { aspect-ratio: 4/3; width: 100%; background: #e0d9ce; position: relative; overflow: hidden; }
+
+.property-enquiry { padding: 160px 60px; background: #FFF5CA; }
+.enquiry-inner { display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid rgba(45,58,46,0.15); padding-top: 64px; }
+.enquiry-agent { flex: 1; }
+.agent-label { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #9EB18B; margin-bottom: 16px; }
+.agent-name { font-family: 'Instrument Serif', serif; font-size: 36px; color: #2D3A2E; margin: 0 0 16px; font-weight: 400; }
+.agent-contact { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; color: #18251A; font-weight: 300; }
+.enquiry-actions { flex: 1; max-width: 500px; }
+.action-heading { font-family: 'Instrument Serif', serif; font-size: 40px; color: #2D3A2E; margin: 0 0 16px; font-weight: 400; }
+.action-desc { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; color: rgba(24,37,26,0.7); font-weight: 300; margin-bottom: 40px; }
+.action-buttons { display: flex; gap: 24px; }
+.btn-enquire { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #FFF5CA; background: #2D3A2E; border: 1px solid #2D3A2E; padding: 20px 40px; transition: all 0.4s; }
+.btn-enquire:hover { background: #9EB18B; color: #2D3A2E; border-color: #9EB18B; }
+.btn-whatsapp { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #2D3A2E; background: transparent; border: 1px solid rgba(45,58,46,0.2); padding: 20px 40px; transition: all 0.4s; }
+.btn-whatsapp:hover { border-color: #2D3A2E; }
+
+@media (max-width: 1024px) {
+  .property-details-split, .hood-inner { flex-direction: column; gap: 80px; }
+  .editorial-spread { flex-direction: column; }
+  .prop-specs-col { width: 100%; flex: auto; }
+  .enquiry-inner { flex-direction: column; gap: 64px; }
+}
+
+
+/* FOOTER */
+.footer { background: #2D3A2E; padding: 100px 60px 40px; border-top: 1px solid rgba(35,61,0,0.15); }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.footer-brand { margin-bottom: 0; }
+.footer-brand img{height:200px;width:auto;filter:brightness(10);-webkit-filter:brightness(10)}
+.footer-cols { display: flex; gap: 100px; }
+.footer-col-title { font-family: 'Montserrat', sans-serif; font-size: 8px; letter-spacing: 3px; color: #9EB18B; text-transform: uppercase; margin-bottom: 20px; font-weight: 400; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 14px; }
+.footer-col ul li a { font-family: 'Inter', sans-serif; font-size: 14px; color: rgba(255,245,202,0.6); transition: color 0.4s; }
+.footer-col ul li a:hover { color: #FFF5CA; }
+.footer-divider { border: none; border-top: 1px solid rgba(255, 255, 255, 0.06); margin: 0; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; }
+.footer-copy { font-family: 'Montserrat', sans-serif; font-size: 9px; color: #555; letter-spacing: 1px; font-weight: 400; }
+.footer-tagline { font-family: 'Inter', sans-serif; font-size: 13px; font-style: italic; color: #9EB18B; }
+
+
+@media (max-width: 1024px) {
+  .nav { padding: 0 48px; }
+  .page-hero { padding: 140px 48px 80px; }
+  .intro { padding: 100px 48px; }
+  .footer { padding: 80px 48px 40px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 0 24px; height: 64px; }
+  .nav-right { display: none; }
+  .hamburger { display: flex; }
+  .nav-logo { font-size: 12px; letter-spacing: 2px; }
+  .nav-logo img{height:128px;width:auto}
+  .page-hero { padding: 120px 24px 60px; margin-top: 64px; }
+  .page-hero-title { font-size: 32px; }
+  .page-hero-subtitle { font-size: 14px; }
+  .intro { padding: 80px 24px; }
+  .intro-text { font-size: 15px; }
+  .footer { padding: 60px 24px 28px; }
+  .footer-top { flex-direction: column; gap: 40px; padding-bottom: 48px; }
+  .footer-brand img{height:200px;width:auto;filter:brightness(10);-webkit-filter:brightness(10)}
+  .footer-cols { flex-direction: column; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+@media (max-width: 480px) {
+  
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+  .nav { padding: 0 16px; height: 56px; }
+  .nav-logo { font-size: 11px; }
+  .nav-logo img{height:128px;width:auto}
+  .page-hero { padding: 100px 16px 60px; }
+  .page-hero-title { font-size: 24px; }
+  .intro { padding: 60px 16px; }
+  .intro-text { font-size: 14px; }
+  .footer { padding: 48px 16px 24px; }
+  .footer-brand img{height:200px;width:auto;filter:brightness(10);-webkit-filter:brightness(10)}
+  .footer-col-title { font-size: 7px; }
+  .footer-col ul li a { font-size: 12px; }
+}
+
+/* ========== MODERN BLUR & REFINEMENT ========== */
+section, .section-pad, .intro, .about, .vision, .who, .properties, .benefits, .steps, .page-hero, .quote-section, .page-cta, .featured {
+    position: relative;
+    border-bottom: none !important;
+}
+section::after, .intro::after, .about::after, .properties::after, .benefits::after, .page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(158,177,139,0.06) 0%, transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: 5;
+}
+/* Increase transition duration for smoothness */
+a, button, .other-card, .prop-card, .who-card, .nav, .nav-logo {
+    transition: all 0.5s ease-in-out !important;
+}
+
+
+/* ── REFINED LISTING MOBILE ── */
+@media(max-width:1024px){
+  .property-hero-title { padding: 140px 20px 40px; }
+  .prop-main-title { font-size: 56px; }
+  .property-hero-image { padding: 0 10px; }
+  .property-hero-image img { height: 60vh; }
+  .property-intro { padding: 60px 20px; }
+  .property-intro-text { font-size: 18px; }
+  .property-details-split { padding: 60px 20px; gap: 40px; }
+  .editorial-spread { flex-direction: column; }
+  .spread-text { padding: 60px 20px; }
+  .spread-title { font-size: 32px; }
+  .curated-gallery { padding: 60px 20px; }
+  .gallery-grid { gap: 20px; }
+  .fp-title { font-size: 32px; }
+  .hood-inner { padding: 60px 20px; gap: 40px; }
+  .hood-title { font-size: 36px; }
+  .enquiry-inner { padding: 60px 20px; }
+}
+
+@media(max-width:768px){
+  .nav { padding: 0 20px; height: 64px; }
+  .nav-logo img { height: 90px; width: auto; }
+  .hamburger { display: flex; }
+  .nav-right { display: none; }
+  .footer-brand img { height: 100px !important; }
+}
+
+@media(max-width:480px){
+  .nav { height: 56px; }
+  .nav-logo img { height: 75px; }
+  .prop-main-title { font-size: 40px; }
+  .prop-hero-meta { gap: 16px; font-size: 9px; }
+  .property-intro-text { font-size: 16px; }
+  .desc-heading { font-size: 28px; }
+  .action-buttons { flex-direction: column; }
+  .btn-enquire, .btn-whatsapp { width: 100%; text-align: center; }
+}
+
+
+
+/* Responsive Typography & Layout Patch */
+@media (max-width: 1024px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: clamp(40px, 8vw, 90px) !important; }
+}
+@media (max-width: 768px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .featured-title, .hl-word { font-size: clamp(32px, 10vw, 48px) !important; line-height: 1.1 !important; }
+    .page-hero-subtitle, .teaser-subtitle, .blog-hero-subtitle, .hero-sub { font-size: 18px !important; }
+    
+    /* Grid Resets */
+    .specs-grid, .directory-grid, .values-grid, .gallery-grid, .prop-grid, .blog-grid, .blog-grid, .reach-grid { 
+        grid-template-columns: 1fr !important; gap: 40px !important; 
+    }
+    
+    /* Manual Grid Patch (for un-classed grids) */
+    div[style*="display: grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    
+    .feat-item { flex-direction: column !important; gap: 16px !important; }
+    .feat-name, .feat-desc { width: 100% !important; font-size: 24px !important; }
+    .feat-desc { font-size: 16px !important; }
+    .who-list-item { flex-direction: column !important; align-items: flex-start !important; }
+    .who-list-title { width: 100% !important; font-size: 32px !important; margin-bottom: 12px !important; }
+    .who-list-desc { width: 100% !important; }
+    .member-tile { padding: 24px !important; }
+    .blog-title { font-size: 28px !important; }
+    
+    /* Centering Overrides for Index Hero if needed */
+    .hero { padding: 80px 24px !important; }
+}
+@media (max-width: 480px) {
+    .page-hero-title, .teaser-title, .hero-headline, .blog-hero-title, .hl-word { font-size: 32px !important; }
+    .page-hero-subtitle, .hero-sub { font-size: 16px !important; }
+    
+.label {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 5px; color: #5D6B5E;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+}
+
+
+/* ========== MASTER RESPONSIVENESS PATCH ========== */
+@media (max-width: 768px) {
+    /* Global Reset & Overflow Protection */
+    html, body { 
+        overflow-x: hidden !important; 
+        width: 100% !important; 
+        position: relative !important;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Container & Section Unified Padding */
+    section, .section-pad, .hero, .about, .vision, .who, .properties, .process, .directory, .testimonial, .footer, .contact, .manifesto-strip, .intro, .page-hero, .property-hero-title, .prop-intro, .property-details-split, .curated-gallery, .floor-plan-section, .neighbourhood-note, .property-enquiry {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: auto !important;
+    }
+
+    /* Typography Master Scaling */
+    h1 { font-size: clamp(32px, 12vw, 48px) !important; line-height: 1.1 !important; }
+    h2 { font-size: clamp(28px, 10vw, 42px) !important; line-height: 1.1 !important; }
+    h3 { font-size: clamp(24px, 8vw, 36px) !important; line-height: 1.2 !important; }
+    p, .about-text, .member-bio, .process-step-desc, .hood-desc { font-size: 16px !important; line-height: 1.6 !important; }
+
+    /* Hero Section Master Override */
+    .hero { min-height: 100vh !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: 100px !important; }
+    .hero-title-main { display: block !important; width: 100% !important; text-align: center !important; }
+    .hl-line { 
+        display: block !important; 
+        width: 100% !important; 
+        margin-bottom: 12px !important;
+        overflow: visible !important;
+    }
+    .hl-word {
+        font-size: clamp(32px, 11vw, 56px) !important;
+        white-space: normal !important;
+        text-align: center !important;
+        display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        line-height: 1.1 !important;
+    }
+    .hl-word.offset, .hl-word.indent { margin-left: 0 !important; padding-left: 0 !important; }
+    .hero-text-block { width: 100% !important; align-items: center !important; text-align: center !important; }
+    .hero-sub { font-size: 18px !important; max-width: 100% !important; text-align: center !important; margin: 24px auto 0 !important; }
+    .page-hero-title { font-size: clamp(32px, 10vw, 48px) !important; text-align: center !important; }
+
+    /* Forms & Subscriptions (Waitlist & Contact) */
+    .waitlist-wrapper, .contact-form-wrapper, .collective-form-wrapper { 
+        width: 100% !important; 
+        max-width: 100% !important; 
+        padding: 40px 0 !important; 
+        margin: 0 auto !important; 
+    }
+    .waitlist-inputs, .contact-btns, .form-row, div[style*="display: flex"][style*="gap"], div[style*="display:flex"][style*="gap"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .waitlist-inputs input, .waitlist-inputs button, .tnc-form input, .tnc-form textarea, .tnc-form select, .btn, .nav-cta {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: none !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid & Layout Refinement */
+    .prop-grid, .dir-grid, .footer-cols, .about-inner, .specs-grid, .directory-grid, .values-grid, .gallery-grid, .process-list, .reach-grid, .who-list, .footer-inner, .hero-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    .about-col-left, .about-col-right { width: 100% !important; padding: 0 !important; text-align: center !important; }
+    .process-row { flex-direction: column !important; align-items: center !important; text-align: center !important; padding: 40px 0 !important; }
+    .process-num { font-size: 50px !important; width: 100% !important; margin-bottom: 12px !important; text-align: center !important; }
+    
+    /* Listing Specifics */
+    .property-hero-title { text-align: center !important; padding: 120px 20px 40px !important; }
+    .prop-hero-meta { justify-content: center !important; gap: 20px !important; margin-bottom: 24px !important; }
+    .hero-meta-item { border: none !important; padding: 10px !important; width: 100% !important; }
+
+    /* Global UI Elements */
+    .nav { padding: 0 20px !important; height: 60px !important; }
+    .nav-logo-img, .nav-logo img { height: 70px !important; width: auto !important; margin: 0 !important; }
+    .hamburger { display: flex !important; }
+    .nav-right { display: none !important; }
+    
+    .contact-box { flex-direction: column !important; border-radius: 0 !important; }
+    .contact-box-left { padding: 40px 20px !important; width: 100% !important; }
+    
+    .footer-top { flex-direction: column !important; gap: 40px !important; align-items: center !important; }
+    .footer-brand img { height: 100px !important; margin: 0 auto !important; }
+    .footer-bottom { flex-direction: column !important; gap: 16px !important; }
+    
+    /* Reveal Animation Bypass for Mobile (prevents stutter) */
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+@media (max-width: 480px) {
+    .hl-word, .page-hero-title, h1 { font-size: 32px !important; }
+    h2 { font-size: 28px !important; }
+    .section-transition { font-size: 13px !important; }
+}</style>
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="navbar">
+  <a href="/" class="nav-logo"><img src="logo.png" alt="The Neighbourhood Collective" /></a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="listings.html">Listings</a></li>
+      
+      <li><a href="collective.html">Collective</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="close-btn" onclick="toggleMenu()">✕</div>
+  <a href="listings.html" onclick="toggleMenu()">Listings</a>
+  
+  <a href="collective.html" onclick="toggleMenu()">Collective</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="index.html#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span>Location</span>
+      <div class="hero-meta-value">Palasia, Indore</div>
+    </div>
+    <div class="hero-meta-item">
+      <span>Property Type</span>
+      <div class="hero-meta-value">Heritage Apartment</div>
+    </div>
+    <div class="hero-meta-item">
+      <span>Price</span>
+      <div class="hero-meta-value">₹2.8 Cr</div>
+    </div>
+  </div>
+  <h1 class="page-hero-title">The Palasia Loft</h1>
+</div>
+
+<!-- MAIN HERO IMAGE -->
+<section class="property-hero-image">
+  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2653&auto=format&fit=crop" alt="The Palasia Loft Interior" />
+</section>
+
+<!-- PROPERTY INTRO -->
+<section class="prop-intro">
+  <div class="prop-intro-inner">
+    <p class="prop-intro-text">A rare collection of industrial textures and refined elegance. The Palasia Loft reimagines open-plan apartment living with dramatic double-height ceilings and bespoke craftsmanship.</p>
+  </div>
+</section>
+
+<!-- TWO COLUMN DETAILS -->
+<section class="property-details-split container">
+  <div class="prop-specs-col">
+    <div class="spec-group">
+      <div class="spec-label">Price</div>
+      <div class="spec-value">₹2.8 Cr</div>
+    </div>
+    <div class="spec-group">
+      <div class="spec-label">Bedrooms</div>
+      <div class="spec-value">3</div>
+    </div>
+    <div class="spec-group">
+      <div class="spec-label">Bathrooms</div>
+      <div class="spec-value">3</div>
+    </div>
+    <div class="spec-group">
+      <div class="spec-label">Internal Area</div>
+      <div class="spec-value">2,800 sqft</div>
+    </div>
+    <div class="spec-group">
+      <div class="spec-label">Parking</div>
+      <div class="spec-value">3 Cars (Basement)</div>
+    </div>
+    <div class="spec-group">
+      <div class="spec-label">Possession</div>
+      <div class="spec-value">Ready to Move</div>
+    </div>
+  </div>
+  <div class="prop-desc-col">
+    <h3 class="desc-heading">The Home</h3>
+    <p class="desc-text">
+      The architecture embraces a robust yet elegant palette. Externally, dark timber battens and rendered masonry create a quiet street presence. Inside, the sequence of spaces unfolds gracefully, revealing expansive living zones anchored by a sculptural staircase and a central courtyard that draws northern light deep into the floorplan.
+    </p>
+    <h3 class="desc-heading">What Stands Out</h3>
+    <p class="desc-text">
+      The kitchen is conceived as a piece of fine furniture, featuring monolithic stone benches and integrated premium appliances. It serves as the heart of the home, oriented to maintain connection with both the casual dining area and the lush landscaping outdoors. Upstairs, the master suite is a true sanctuary, complete with a walk-in wardrobe and a spa-like ensuite dressed in natural stone.
+    </p>
+  </div>
+</section>
+
+<!-- EDITORIAL SPREAD -->
+<section class="editorial-spread">
+  <div class="spread-image">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2670&auto=format&fit=crop" alt="Interior Details">
+  </div>
+  <div class="spread-text">
+    <h3 class="spread-title">Curated Interiors</h3>
+    <p class="spread-desc">
+      Every detail has been rigorously detailed. Custom joinery, European oak flooring, and brass accents establish a cohesive language throughout the home. The integration of high-end home automation and concealed climate control ensures modern convenience remains invisible.
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="curated-gallery container">
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2670&auto=format&fit=crop" class="gal-img gal-landscape" alt="Living Room">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2574&auto=format&fit=crop" class="gal-img gal-portrait" alt="Kitchen">
+    <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=2650&auto=format&fit=crop" class="gal-img gal-landscape" alt="Bedroom">
+  </div>
+</section>
+
+<!-- FLOOR PLAN -->
+<section class="floor-plan-section container">
+  <div class="floor-plan-header">
+    <h3 class="fp-title">Floor Plan</h3>
+    <p class="fp-desc">Indicative layout of the primary residence.</p>
+  </div>
+  <div class="floor-plan-frame">
+    <img src="https://images.unsplash.com/photo-1594904578869-c011783103c7?q=80&w=2000&auto=format&fit=crop" alt="Floor Plan rendering styling" style="filter: grayscale(1) opacity(0.8) contrast(1.2);">
+  </div>
+</section>
+
+<!-- NEIGHBOURHOOD -->
+<section class="neighbourhood-note">
+  <div class="hood-inner container">
+    <div class="hood-text-col">
+      <div class="hood-label">The Area</div>
+      <h3 class="hood-title">Life in Vijay Nagar</h3>
+      <p class="hood-desc">
+        Positioned in one of Indore's most established and tightly-held pockets, this address offers immediate proximity to the city's finest dining, premium retail, and leading educational institutions. Yet, set back from the arterial roads, it maintains a whisper-quiet atmosphere, blending cosmopolitan convenience with suburban tranquility.
+      </p>
+      <p class="prop-desc-text">Occupying the top floor of a boutique mid-century development, this incredible loft space was transformed by a rigorous two-year renovation. The original brickwork has been meticulously restored and exposed, forming a textured backdrop for the minimal, warm-toned interiors.</p>
+      <p class="prop-desc-text">Floor-to-ceiling Crittall-style windows flood the primary living area with western light. A custom steel staircase leads to a sculptural mezzanine library, while the master suite offers a gallery-like calm with monolithic stone bathroom finishes.</p>
+      <div class="hood-tags">
+        <span>Walking distance to C21 Mall</span>
+        <span>5 mins to Bombay Hospital</span>
+        <span>Easy access to BRTS</span>
+      </div>
+    </div>
+    <div class="hood-map-col">
+      <div class="map-placeholder">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2674&auto=format&fit=crop" alt="Map area" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) grayscale(0.5);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY CTA -->
+<section class="property-enquiry">
+  <div class="enquiry-inner container">
+    <div class="enquiry-agent">
+      <p class="agent-label">Represented By</p>
+      <h4 class="agent-name">The Neighbourhood Collective</h4>
+      <p class="agent-contact">hello@tnc.in<br>+91 6263 207 457</p>
+    </div>
+    <div class="enquiry-actions">
+      <h4 class="action-heading">Schedule a Private Viewing</h4>
+      <p class="action-desc">Experience 43 Union Street in person. Private inspections are available by appointment only.</p>
+      <div class="action-buttons">
+        <a href="mailto:hello@tnc.in" class="btn-enquire">Email Agent</a>
+        <a href="https://wa.me/916263207457?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20this%20property" class="btn-whatsapp">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="The Neighbourhood Collective" />
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="footer-col-title">Explore</div>
+          <ul>
+            <li><a href="listings.html">Listings</a></li>
+            
+            <li><a href="collective.html">Directory</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">The Collective</div>
+          <ul>
+            <li><a href="for-buyers.html">For Buyers</a></li>
+            <li><a href="for-designers.html">For Designers</a></li>
+            <li><a href="for-developers.html">For Developers</a></li>
+            <li><a href="for-investors.html">For Investors</a></li>
+            <li><a href="advertise.html">Advertise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Connect</div>
+          <ul>
+            <li><a href="https://www.instagram.com/theneighbourhoodcollective.in/">Instagram</a></li>
+            
+            <li><a href="https://wa.me/916263207457?text=Hi%2C%20I%27m%20interested%20in%20learning%20more%20about%20TNC">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 The Neighbourhood Collective. All rights reserved.</div>
+      <div class="footer-tagline">Real estate in Indore. Without the chaos.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+function toggleMenu(){var menu=document.getElementById('mobileMenu');if(menu)menu.classList.toggle('open')}
+</script>
+
+</body>
+</html>
